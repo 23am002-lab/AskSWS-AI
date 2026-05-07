@@ -15,7 +15,8 @@ EMBEDDING_MODEL_NAME = os.getenv(
     "EMBEDDING_MODEL_NAME",
     "sentence-transformers/all-MiniLM-L6-v2"
 )
-PINECONE_INDEX_NAME = os.getenv("PINECONE_INDEX_NAME", "asksws-ai")
+PINECONE_INDEX_NAME = os.getenv("PINECONE_INDEX_NAME", "swsaites")
+PINECONE_INDEX_HOST = os.getenv("PINECONE_INDEX_HOST")
 PINECONE_NAMESPACE = os.getenv("PINECONE_NAMESPACE", "default")
 PINECONE_CLOUD = os.getenv("PINECONE_CLOUD", "aws")
 PINECONE_REGION = os.getenv("PINECONE_REGION", "us-east-1")
@@ -61,6 +62,10 @@ def get_pinecone_index():
         raise ValueError("PINECONE_API_KEY is missing from the environment.")
 
     pinecone = Pinecone(api_key=api_key)
+
+    if PINECONE_INDEX_HOST:
+        return pinecone.Index(host=PINECONE_INDEX_HOST)
+
     index_names = pinecone.list_indexes()
 
     try:
